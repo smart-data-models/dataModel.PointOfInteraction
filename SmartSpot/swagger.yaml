@@ -1,52 +1,96 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SmartSpot: 
-      $ref: "https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/model.yaml#/SmartSpot"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/swagger.yaml
 info:
-  description:  |
-    Smart Data models Smart Spot entity schema intended for validation tools
   title: SmartSpot
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SmartSpot
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/examples/example-normalized.jsonld"
+  description: Smart Data models Smart Spot entity schema intended for validation tools
+  version: 0.1.0
+externalDocs:
+  description: SmartSpot data model
+  url: https://github.com/smart-data-models/dataModel.PointOfInteraction/tree/master/SmartSpot
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSmartSpotEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SmartSpot
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SmartSpot'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SmartSpot:SSPOT-F94C51A295D9
+                    type: SmartSpot
+                    announcedUrl: http://goo.gl/EJ81JP
+                    announcementPeriod: 500
+                    availability: Tu,Th 16:00-20:00
+                    bluetoothChannel: 37,38,39
+                    coverageRadius: 30
+                    refSmartPointOfInteraction: urn:ngsi-ld:SmartPointOfInteraction:SPOI-ES-4326
+                    signalStrength: highest
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInteraction/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SmartSpot:SSPOT-F94C51A295D9
+                    type: SmartSpot
+                    announcementPeriod:
+                      type: Property
+                      value: 500
+                    signalStrength:
+                      type: Property
+                      value: highest
+                    announcedUrl:
+                      type: Property
+                      value: http://goo.gl/EJ81JP
+                    availability:
+                      type: Property
+                      value: Tu,Th 16:00-20:00
+                    coverageRadius:
+                      type: Property
+                      value: 30
+                    bluetoothChannel:
+                      type: Property
+                      value: 37,38,39
+                    refSmartPointOfInteraction:
+                      type: Relationship
+                      object: urn:ngsi-ld:SmartSpot:SPOI-ES-4326
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInteraction/master/context.jsonld
+components:
+  schemas:
+    SmartSpot:
+      $ref: https://smart-data-models.github.io/dataModel.PointOfInteraction/SmartSpot/model.yaml#/SmartSpot
